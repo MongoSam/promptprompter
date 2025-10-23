@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prompt Creator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-robot"></i> AI Prompt Creator</h1>
+            <p>Create, format, and export professional AI prompts with XML templates</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Prompt Builder Section -->
+            <section class="prompt-builder">
+                <h2><i class="fas fa-edit"></i> Prompt Builder</h2>
+                
+                <div class="form-group">
+                    <label for="prompt-title">Prompt Title</label>
+                    <input type="text" id="prompt-title" placeholder="Enter a descriptive title for your prompt">
+                </div>
+
+                <div class="form-group">
+                    <label for="system-role">System Role</label>
+                    <textarea id="system-role" placeholder="Define the AI's role and behavior (e.g., 'You are a helpful assistant specialized in...')"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="main-instruction">Main Instruction</label>
+                    <textarea id="main-instruction" placeholder="Describe the main task or instruction for the AI"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="context">Context & Background</label>
+                    <textarea id="context" placeholder="Provide relevant context, background information, or constraints"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="examples">Examples</label>
+                    <textarea id="examples" placeholder="Provide examples of input/output or specific scenarios"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="xml-examples">XML Examples</label>
+                    <textarea id="xml-examples" placeholder="Add structured XML examples (e.g., &lt;example&gt;&lt;input&gt;User question&lt;/input&gt;&lt;output&gt;AI response&lt;/output&gt;&lt;/example&gt;)"></textarea>
+                    <div class="example-help">
+                        <small><i class="fas fa-info-circle"></i> Use XML tags to structure your examples. Common tags: &lt;input&gt;, &lt;output&gt;, &lt;context&gt;, &lt;scenario&gt;</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="output-format">Output Format</label>
+                    <textarea id="output-format" placeholder="Specify the desired output format, structure, or style"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="constraints">Constraints & Guidelines</label>
+                    <textarea id="constraints" placeholder="List any constraints, limitations, or specific guidelines"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="tone">Tone & Style</label>
+                    <select id="tone">
+                        <option value="">Select tone...</option>
+                        <option value="professional">Professional</option>
+                        <option value="friendly">Friendly</option>
+                        <option value="formal">Formal</option>
+                        <option value="casual">Casual</option>
+                        <option value="technical">Technical</option>
+                        <option value="creative">Creative</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- XML Preview Section -->
+            <section class="xml-preview">
+                <h2><i class="fas fa-code"></i> XML Template Preview</h2>
+                <div class="preview-container">
+                    <pre id="xml-output"><code>Your formatted XML prompt will appear here...</code></pre>
+                </div>
+                <button id="format-xml" class="btn btn-primary">
+                    <i class="fas fa-magic"></i> Format as XML
+                </button>
+            </section>
+
+            <!-- Export Section -->
+            <section class="export-section">
+                <h2><i class="fas fa-download"></i> Export Options</h2>
+                <div class="export-buttons">
+                    <button id="export-xml" class="btn btn-success">
+                        <i class="fas fa-file-code"></i> Download XML
+                    </button>
+                    <button id="export-txt" class="btn btn-info">
+                        <i class="fas fa-file-alt"></i> Download Text
+                    </button>
+                    <button id="copy-to-clipboard" class="btn btn-secondary">
+                        <i class="fas fa-copy"></i> Copy to Clipboard
+                    </button>
+                </div>
+            </section>
+
+            <!-- Template Library -->
+            <section class="template-library">
+                <h2><i class="fas fa-bookmark"></i> Template Library</h2>
+                <div class="template-grid">
+                    <div class="template-card" data-template="creative-writing">
+                        <h3>Creative Writing</h3>
+                        <p>For creative content generation</p>
+                        <button class="btn btn-sm btn-outline" onclick="loadTemplate('creative-writing')">Load</button>
+                    </div>
+                    <div class="template-card" data-template="data-analysis">
+                        <h3>Data Analysis</h3>
+                        <p>For analytical tasks and insights</p>
+                        <button class="btn btn-sm btn-outline" onclick="loadTemplate('data-analysis')">Load</button>
+                    </div>
+                    <div class="template-card" data-template="code-review">
+                        <h3>Code Review</h3>
+                        <p>For code analysis and improvement</p>
+                        <button class="btn btn-sm btn-outline" onclick="loadTemplate('code-review')">Load</button>
+                    </div>
+                    <div class="template-card" data-template="customer-service">
+                        <h3>Customer Service</h3>
+                        <p>For support and assistance</p>
+                        <button class="btn btn-sm btn-outline" onclick="loadTemplate('customer-service')">Load</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
